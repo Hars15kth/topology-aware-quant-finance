@@ -1,0 +1,34 @@
+{
+    "project_title": "Topology-Regularised QUBO for Portfolio Stability under Regime Stress",
+    "core_claim": "Topology-regularised QUBO reduces allocation turnover and improves structural portfolio stability while retaining a substantial fraction of baseline returns.",
+    "main_results": {
+        "base_qubo": {
+            "annual_return": 0.21624898397292913,
+            "annual_volatility": 0.19702589282953684,
+            "sharpe": 1.0930776283455788,
+            "max_drawdown": -0.35866472034305474,
+            "avg_turnover": 0.7935069458668371
+        },
+        "corr_qubo": {
+            "annual_return": 0.19340526736024732,
+            "annual_volatility": 0.18703546358130027,
+            "sharpe": 1.039675178450561,
+            "max_drawdown": -0.3509788463030513,
+            "avg_turnover": 0.7218095181006662
+        },
+        "topology_qubo": {
+            "annual_return": 0.17891181164379244,
+            "annual_volatility": 0.19818723856499038,
+            "sharpe": 0.9305004771094827,
+            "max_drawdown": -0.33700502263302784,
+            "avg_turnover": 0.6361067503924648
+        }
+    },
+    "derived_claims": {
+        "turnover_reduction_vs_base": 0.19836019872822455,
+        "turnover_reduction_vs_corr": 0.11873321916523824,
+        "return_retention_vs_base": 0.8273417444874067,
+        "return_advantage_vs_corr": -0.014493455716454884
+    },
+    "interpretation": "The topology-regularised model sacrifices some annual return but achieves the best allocation persistence and lowest max drawdown. This supports the interpretation that topology acts as a structural stabiliser rather than a simple return-maximising or correlation-minimising penalty."
+}

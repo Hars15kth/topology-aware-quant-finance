@@ -1,0 +1,33 @@
+{
+    "module": "Unified Topological Trading & Pricing Engine",
+    "core_thesis": "Persistent topology of delay-embedded Monte Carlo price paths acts as a structural stress signal. When persistence collapses, realised volatility and Monte Carlo pricing uncertainty rise.",
+    "decision_outputs": [
+        "stress_regime",
+        "recommended_exposure",
+        "volatility_action",
+        "pricing_confidence"
+    ],
+    "module_A_result": {
+        "GBM_vol_reduction": 0.2735209181042313,
+        "GBM_downside_reduction": 0.27214901557710985,
+        "Heston_vol_reduction": 0.2022084443686739,
+        "Heston_downside_reduction": 0.2013678672352476
+    },
+    "module_B_result": {
+        "Heston_topology_realised_vol_corr": -0.9632758069362195,
+        "GBM_topology_realised_vol_corr": 0.22380505268299336
+    },
+    "module_C_result": {
+        "GBM_topology_pricing_uncertainty_corr": -0.9292299090836148,
+        "Heston_topology_pricing_uncertainty_corr": -0.9016636495726962
+    },
+    "connection_to_NISQ_TDA": {
+        "paper_alignment": [
+            "NISQ-TDA estimates normalized Betti numbers through Hodge Laplacian rank estimation.",
+            "The stochastic Chebyshev framework replaces full eigendecomposition with spectral moment estimation.",
+            "Chebyshev/Laplacian spectral moments can be used as downstream machine-learning or decision features.",
+            "The Monte Carlo path-cloud setting creates scaling pressure where classical high-order TDA becomes expensive."
+        ],
+        "prototype_role": "This project uses classical persistence and Laplacian proxies as a NISQ-TDA-compatible decision layer. The future quantum backend would estimate higher-order Betti/spectral features of larger Monte Carlo path complexes."
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "module": "Topology-derived Monte Carlo pricing confidence",
+    "interpretation": "Persistent topology collapse is strongly inversely related to Monte Carlo pricing uncertainty.",
+    "GBM_topology_pricing_uncertainty_corr": -0.9292299090836148,
+    "Heston_topology_pricing_uncertainty_corr": -0.901663649572696
+}

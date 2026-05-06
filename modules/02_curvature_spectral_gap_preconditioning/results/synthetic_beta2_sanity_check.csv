@@ -1,0 +1,2 @@
+complex,expected_beta0,expected_beta1,expected_beta2,observed_betti
+tetrahedron_boundary_without_3_simplex,1,0,1,"[1, 0]"

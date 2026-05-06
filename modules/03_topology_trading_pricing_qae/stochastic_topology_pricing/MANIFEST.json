@@ -1,0 +1,16 @@
+{
+    "project": "Unified Topological Trading & Pricing Engine",
+    "note": "Module B/C/data reconstructed from saved Module D outputs and topology trajectory outputs.",
+    "modules": {
+        "A": "topology regime signal for exposure control",
+        "B": "topology-derived volatility signal",
+        "C": "topology-derived Monte Carlo pricing confidence",
+        "D": "unified decision engine"
+    },
+    "data_saved": [
+        "saved_topology_trajectory_data.csv",
+        "saved_decision_engine_data.csv",
+        "saved_prototype_summary.csv",
+        "market_calibration_summary.json"
+    ]
+}

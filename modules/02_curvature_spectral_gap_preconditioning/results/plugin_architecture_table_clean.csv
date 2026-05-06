@@ -1,0 +1,6 @@
+Layer,Component,Status,Role / Function
+Portfolio optimiser,QUBO candidate generator,implemented,"Generates feasible allocation candidates using risk, return and budget terms"
+Topology penalty,β0 / β1 exact backend,implemented,Provides current production-style structural regularisation
+Topology penalty,Chebyshev-Hutchinson proxy backend,partially implemented in Notebook 03,Approximates normalized χk through Laplacian spectral filtering
+Topology penalty,NISQ-TDA backend,research extension,Targets β2+ where explicit classical clique enumeration becomes fragile
+Platform interface,TopologyEstimatorBackend API,specified,"Allows exact, spectral and future quantum backends to be swapped without changing QUBO logic"

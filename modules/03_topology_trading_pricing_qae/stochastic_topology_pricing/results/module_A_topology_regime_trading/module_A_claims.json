@@ -1,0 +1,5 @@
+{
+    "module": "Topology regime signal for exposure control",
+    "interpretation": "Persistent 1D topology of Monte Carlo path geometry is converted into a volatility-aware exposure rule.",
+    "connection_to_deck": "Extends Homological Geometry of Stochastic Processes by translating Betti/persistence trajectories into trading decisions."
+}

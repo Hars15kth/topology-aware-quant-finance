@@ -1,0 +1,6 @@
+{
+    "module": "Topology-derived volatility signal",
+    "interpretation": "Persistent topology of delay-embedded Monte Carlo paths acts as a volatility-sensitive structural signal.",
+    "GBM_topology_realised_vol_corr": 0.22380505268300208,
+    "Heston_topology_realised_vol_corr": -0.963275806936219
+}

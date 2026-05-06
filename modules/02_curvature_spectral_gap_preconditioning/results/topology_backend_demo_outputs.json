@@ -1,0 +1,56 @@
+[
+    {
+        "backend": "exact_graph",
+        "beta0": 4,
+        "beta1": 0,
+        "chi0": 0.4,
+        "chi1": 0.0,
+        "supported_orders": [
+            0,
+            1
+        ]
+    },
+    {
+        "backend": "chebyshev_hutchinson_proxy",
+        "beta0": 4,
+        "beta1": 0,
+        "chi0": 0.4,
+        "chi1": 0.0,
+        "chi2_est": 0.006094341595088627,
+        "supported_orders": [
+            0,
+            1,
+            2
+        ],
+        "estimator_parameters": {
+            "chebyshev_degree_M": 20,
+            "num_trace_probes_R": 128,
+            "noise_level": 0.02
+        }
+    },
+    {
+        "backend": "future_nisq_tda",
+        "status": "proposal_backend",
+        "supported_orders": [
+            0,
+            1,
+            2
+        ],
+        "required_components": [
+            "simplex superposition",
+            "P_Gamma valid-simplex projection",
+            "P_k simplex-order projection",
+            "Hodge Laplacian block encoding",
+            "Chebyshev spectral filtering",
+            "stochastic trace estimation"
+        ],
+        "bottlenecks_tracked": [
+            "spectral_gap_delta",
+            "simplex_density_zeta_k",
+            "chebyshev_degree_M",
+            "trace_probe_count_R",
+            "shot_noise",
+            "circuit_depth"
+        ]
+    }
+]

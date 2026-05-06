@@ -1,0 +1,26 @@
+{
+    "project": "Topology-Guided Hybrid MC\u2013QAE Pricing",
+    "core_thesis": "Topology of stochastic path ensembles predicts pricing difficulty and enables adaptive estimator allocation.",
+    "results": {
+        "GBM": {
+            "error_reduction_vs_MC": 0.2441822111397524,
+            "cost_reduction_vs_QAE": 0.30909090909090914,
+            "qae_usage_rate": 0.18181818181818182
+        },
+        "Heston": {
+            "error_reduction_vs_MC": 0.24760999461335734,
+            "cost_reduction_vs_QAE": 0.3272727272727272,
+            "qae_usage_rate": 0.09090909090909091
+        }
+    },
+    "policy": {
+        "low_difficulty": "Classical MC",
+        "medium_difficulty": "Refined MC",
+        "high_difficulty": "QAE-like estimator"
+    },
+    "complexity_scaling": {
+        "Classical_MC": "O(1/sqrt(N))",
+        "QAE_like": "O(1/N) proxy"
+    },
+    "important_limitation": "This is a QAE-like resource-scaling prototype, not a hardware QAE implementation and not a demonstrated quantum speedup."
+}

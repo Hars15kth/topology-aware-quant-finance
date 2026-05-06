@@ -1,0 +1,2 @@
+low_gap_threshold,num_low_gap_cases,avg_delta_raw,avg_delta_curv,median_gap_ratio,avg_gap_ratio,avg_M_raw,avg_M_curv,avg_M_reduction,beta1_preservation_rate
+0.07125065131186803,58,0.049944875991329844,0.04852480501257529,0.9807815174879528,0.9675438012923234,21.79310344827586,22.224137931034484,-0.018233485876726397,1.0

@@ -1,0 +1,23 @@
+{
+    "project": "Research-grade validation of topology-guided hybrid MC-QAE pricing",
+    "contribution": "Persistent topology of delay-embedded stochastic path ensembles is used to define a pricing difficulty signal. That signal controls a three-tier estimator allocation policy: Classical MC, Refined MC, and QAE-like estimation.",
+    "validation_layers": [
+        "real market calibration panel",
+        "threshold sensitivity / robustness grid",
+        "Pareto frontier of error reduction versus QAE cost reduction",
+        "graph Laplacian spectral-gap proxy",
+        "formal topology-derived difficulty score"
+    ],
+    "NISQ_TDA_connection": {
+        "laplacian": "NISQ-TDA estimates Betti information through Hodge/combinatorial Laplacians.",
+        "spectral_gap": "Chebyshev degree scales inversely with sqrt(delta), so spectral gap controls estimator burden.",
+        "downstream_features": "Laplacian / Chebyshev / Betti-derived quantities can act as downstream decision features."
+    },
+    "important_limitation": "The QAE component is a QAE-like resource-scaling proxy, not a hardware QAE implementation and not a demonstrated quantum speedup.",
+    "main_outputs": {
+        "final_research_summary": "tables/final_research_grade_summary.csv",
+        "sensitivity_grid": "tables/policy_sensitivity_grid.csv",
+        "spectral_gap_proxy": "tables/laplacian_spectral_gap_proxy.csv",
+        "pareto_plot": "figures/robustness_pareto_frontier.png"
+    }
+}

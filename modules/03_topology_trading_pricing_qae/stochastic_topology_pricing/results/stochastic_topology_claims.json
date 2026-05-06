@@ -1,0 +1,12 @@
+{
+    "project": "Homological geometry of stochastic processes",
+    "data_quality": "GBM and Heston simulations calibrated to real SPY market data",
+    "core_pipeline": "real market calibration -> Monte Carlo paths -> delay embeddings -> persistent homology -> NISQ-TDA spectral proxy",
+    "nisq_proxy": [
+        "kNN graph from delay cloud",
+        "graph Betti proxy",
+        "chi-normalized Betti proxy",
+        "Delta_1 spectral gap proxy",
+        "Chebyshev degree proxy M"
+    ]
+}

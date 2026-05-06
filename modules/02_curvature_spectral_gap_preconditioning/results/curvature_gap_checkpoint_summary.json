@@ -1,0 +1,21 @@
+{
+    "module": "08_curvature_gap_preconditioning",
+    "core_result": "Gap-targeted Forman curvature improves low-gap \u03941 conditioning while preserving \u03b21.",
+    "low_gap_result": {
+        "targeted_gap_ratio": 1.2981911131027917,
+        "targeted_M_reduction": 0.11109931963281713,
+        "targeted_beta1_preservation": 1.0,
+        "naive_gap_ratio": 0.9560189396804254,
+        "naive_M_reduction": -0.02328446567690827,
+        "low_gap_M_lift": 0.49911504424778763
+    },
+    "saved_files": [
+        "targeted_curvature_delta1_cases.csv",
+        "targeted_curvature_delta1_compare.csv",
+        "targeted_curvature_delta1_summary.csv",
+        "targeted_curvature_low_gap_summary.csv",
+        "low_gap_naive_vs_targeted_preconditioning.png",
+        "finance_bridge_low_gap_estimator_burden_clean.png",
+        "finance_bridge_curvature_gap_conclusion.md"
+    ]
+}
