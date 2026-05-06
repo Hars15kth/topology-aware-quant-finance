@@ -211,12 +211,12 @@ validation summaries,
 methodological writeups,
 and research outputs.
 
-Implementation notebooks are intentionally excluded from the public release to preserve proprietary research IP.
+
 
 Important Limitations
-QAE results use a QAE-like resource-scaling proxy rather than a hardware quantum implementation.
-Trading and pricing experiments operate on calibrated stochastic systems rather than live execution infrastructure.
-The repository represents a research framework and experimental prototype, not production financial infrastructure or investment advice.
+1. QAE results use a QAE-like resource-scaling proxy rather than a hardware quantum implementation.
+2. Trading and pricing experiments operate on calibrated stochastic systems rather than live execution infrastructure.
+3. The repository represents a research framework and experimental prototype, not production financial infrastructure or investment advice.
 Core Research Direction
 
 This repository explores a broader question:
