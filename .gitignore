@@ -21,3 +21,6 @@ data/raw/
 .DS_Store
 .vscode/
 .idea/
+
+# Private notebooks / IP
+*.ipynb
