@@ -9,7 +9,7 @@ A research framework for topology-aware quantitative finance, integrating:
 
 The repository develops a single connected thesis:
 
-> Persistent topology is not merely descriptive structure in financial data.  
+> Persistent topology is not merely descriptive structure in financial data.
 > When coupled to optimisation, spectral conditioning, and estimator selection, topology becomes an actionable control signal for portfolio stability, regime adaptation, pricing confidence, and quantum-compatible financial computation.
 
 ---
@@ -18,85 +18,80 @@ The repository develops a single connected thesis:
 
 ## Module 01 — Topology-Regularised QUBO Portfolio Optimisation
 
-The first module studies whether persistent topological structure can be inserted directly into a portfolio-selection QUBO objective.
+The first module studies whether persistent topological structure can be inserted directly into portfolio-selection objectives through topology-regularised QUBOs.
 
-The core idea is that financial instability is reflected not only through volatility or correlation magnitude, but through structural fragmentation and topological collapse across rolling market complexes.
+The framework is motivated by the NISQ-TDA paradigm introduced in *Topological Data Analysis on Noisy Quantum Computers* ( arXiv:2209.09371v4  [quant-ph]  19 Mar 2024 ), where Betti-number estimation is reformulated through spectral filtering on simplicial Laplacians rather than direct diagonalisation.
 
-Topology-derived persistence signals are therefore used as stabilising regularisers inside the allocation objective itself.
+This module investigates whether topology-derived persistence structure can become financially actionable before full quantum deployment by acting as a stabilising signal inside rolling portfolio optimisation pipelines.
+
+The central idea is:
+
+- market instability manifests not only through volatility magnitude,
+- but through structural fragmentation and topological collapse across rolling financial complexes.
+
+Topology-derived persistence signals are therefore coupled directly into the allocation objective as structural regularisers.
 
 ### Main Results
 
 #### Equity Universe
-
-- Turnover reduction vs base QUBO: **~19.8%**
-- Turnover reduction vs correlation-aware QUBO: **~11.9%**
-- Return retention vs base QUBO: **~82.7%**
+- Turnover reduction vs base QUBO: ~19.8%
+- Turnover reduction vs correlation-aware QUBO: ~11.9%
+- Return retention vs base QUBO: ~82.7%
 - Best drawdown profile among tested QUBO variants
 
 #### ETF Robustness Study
-
-- Turnover reduction vs base QUBO: **~37.7%**
-- Turnover reduction vs correlation-aware QUBO: **~22.9%**
+- Turnover reduction vs base QUBO: ~37.7%
+- Turnover reduction vs correlation-aware QUBO: ~22.9%
 
 ### Key Interpretation
 
-The strongest result was not produced by static topology alone.
-
 Topology became financially useful when coupled to allocation persistence, where persistent homology acted as a structural stabiliser rather than a standalone alpha signal.
+
+This establishes the practical motivation for topology-aware quantum extensions:
+higher-order financial topology becomes computationally valuable precisely when classical simplicial analysis begins to encounter scaling and spectral limitations.
 
 ---
 
-# Module 02 — Curvature-Based Spectral-Gap Preconditioning
+## Module 02 — Curvature-Based Spectral-Gap Preconditioning
 
 The second module studies the computational bottleneck underlying practical NISQ-TDA workflows.
 
-In low-gap financial simplicial complexes, Laplacian spectral concentration dramatically increases estimator burden for Betti-number recovery and spectral filtering.
+Within the NISQ-TDA framework, Betti estimation depends on spectral filtering over simplicial Laplacians, where small spectral gaps increase Chebyshev estimator burden and circuit depth requirements 
 
-This module investigates whether targeted curvature-based graph reweighting can improve spectral conditioning while preserving topological invariants.
+This module investigates whether targeted curvature-based graph reweighting can improve spectral conditioning while preserving topological invariants in financial complexes.
 
----
+### Spectral Feasibility Results
 
-## Spectral Feasibility Results
+#### Low-Gap Financial Regimes
+- Δ₁ spectral gap: ~0.037
+- Chebyshev burden proxy (M): ~24.2
 
-### Low-Gap Financial Regimes
-
-- Δ₁ spectral gap: **~0.037**
-- Chebyshev burden proxy (M): **~24.2**
-
-### Normal Financial Regimes
-
-- Δ₁ spectral gap: **~0.140**
-- Chebyshev burden proxy (M): **~16.1**
+#### Normal Financial Regimes
+- Δ₁ spectral gap: ~0.140
+- Chebyshev burden proxy (M): ~16.1
 
 ### Consequence
+- Estimator burden increase in low-gap regimes: ~50%
 
-- Estimator burden increase in low-gap regimes: **~50%**
+This directly links financial topology to practical NISQ estimator feasibility.
 
-This directly links financial topology to NISQ estimator feasibility.
+### Curvature-Based Intervention Results
 
----
+#### Targeted Forman-Style Curvature Reweighting
+- Δ₁ gap increase: ~20–30%
+- Chebyshev proxy reduction: ~11%
+- β₁ preservation: 100%
+- Average modified edges: ~10
 
-## Curvature-Based Intervention Results
-
-### Targeted Forman-Style Curvature Reweighting
-
-- Δ₁ gap increase: **~20–30%**
-- Chebyshev proxy reduction: **~11%**
-- β₁ preservation: **100%**
-- Average modified edges: **~10**
-
-### Naive / Ollivier-Style Reweighting
-
-- Gap increase: **~8%**
-- Proxy reduction: **~3%**
+#### Naive / Ollivier-Style Reweighting
+- Gap increase: ~8%
+- Proxy reduction: ~3%
 
 ### Key Interpretation
 
 The strongest intervention was not the most geometrically expensive one.
 
 The best performance emerged from computationally cheap, spectrally targeted curvature reweighting that improved estimator feasibility while preserving topology.
-
----
 
 # Module 03 — Topology-Aware Trading, Pricing, and QAE Allocation
 
