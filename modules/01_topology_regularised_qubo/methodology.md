@@ -35,7 +35,9 @@ For each rolling window:
 
 For each pair of assets:
 
-:contentReference[oaicite:0]{index=0}
+$$
+A_{ij}(t)=\mathbf{1}\{\rho_{ij}(t)\geq \varepsilon\}
+$$
 
 where:
 - \(\rho_{ij}(t)\) is the rolling correlation,
@@ -75,11 +77,21 @@ This allows market instability to be represented geometrically rather than purel
 
 The baseline binary portfolio-selection QUBO is:
 
-:contentReference[oaicite:1]{index=1}
+$$
+H_{base}(x)
+=
+\lambda_r x^T\Sigma x
+-
+\lambda_\mu \mu^T x
++
+\lambda_b\left(\sum_i x_i-K\right)^2
+$$
 
 with binary portfolio variables:
 
-:contentReference[oaicite:2]{index=2}
+$$
+x_i \in \{0,1\}
+$$
 
 where:
 - \(x_i = 1\) indicates asset inclusion,
@@ -95,7 +107,13 @@ The system compares:
 
 The correlation baseline uses:
 
-:contentReference[oaicite:3]{index=3}
+$$
+H_{corr}
+=
+H_{base}
++
+\lambda_c\sum_{i<j}\rho_{ij}x_ix_j
+$$
 
 This isolates whether topology contributes information beyond pairwise correlation suppression.
 
@@ -204,38 +222,16 @@ Ablation Results
 
 The topology penalty was decomposed into:
 
-β
-0
-	​
+β0-only,
 
--only,
-β
-1
-	​
+β1-only,
 
--only,
-and combined (β
-0
-	​
-
-,β
-1
-	​
-
-) regularisation.
+and combined (β0,β1) regularisation.
 
 The results showed:
 
-β
-0
-	​
-
- stabilises fragmentation and persistence,
-β
-1
-	​
-
- preserves cyclic dependency structure,
+β0 stabilises fragmentation and persistence,
+β1 preserves cyclic dependency structure,
 combined topology produces the strongest balance between stability and retained performance.
 
 The topology term is therefore interpretable rather than black-box.
@@ -269,27 +265,11 @@ The topology-QUBO becomes computationally interesting precisely when higher-orde
 
 Higher-Order Topology and Scaling Boundary
 
-The project then explored whether the framework could extend beyond (β
-0
-	​
-
-,β
-1
-	​
-
-) into β
-2
-	​
-
--level topology.
+The project then explored whether the framework could extend beyond (β0,β1) into β2-level topology.
 
 The key result was:
 
-nontrivial β
-2
-	​
-
- signals emerged only near regions of combinatorial simplex explosion.
+nontrivial β2 signals emerged only near regions of combinatorial simplex explosion.
 
 Representative scaling:
 
