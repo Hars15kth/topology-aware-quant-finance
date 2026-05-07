@@ -54,7 +54,7 @@ Calibration period:
 - negative skew,
 - heavy tails.
 
-The resulting stochastic systems were therefore market-calibrated rather than toy synthetic noise.
+The resulting stochastic systems were therefore market-calibrated.
 
 Two stochastic process families were studied:
 
