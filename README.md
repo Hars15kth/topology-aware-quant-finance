@@ -68,7 +68,9 @@ H_{\text{base}}(x)
 \gamma_{\text{top}} H_{\text{top}}(x)
 +
 \gamma_{\text{persist}}
-\left(1-\mathrm{overlap}(x_t,x_{t-1})\right)
+\left(
+1-\mathrm{overlap}(x_t,x_{t-1})
+\right)
 $$
 
 where persistent topology acts as a structural regulariser over rolling portfolio trajectories.
@@ -107,13 +109,17 @@ The second module studies the computational bottleneck underlying practical NISQ
 Within the NISQ-TDA framework (arXiv:2209.09371v4), topology estimation depends on spectral filtering over simplicial Laplacians:
 
 $$
-\beta_k = \dim \ker(\Delta_k)
+\beta_k
+=
+\dim \ker(\Delta_k)
 $$
 
 The spectral difficulty is governed approximately by:
 
 $$
-M \propto \frac{1}{\sqrt{\delta_k}}
+M
+\propto
+\frac{1}{\sqrt{\delta_k}}
 $$
 
 where:
