@@ -1,21 +1,318 @@
-﻿# Public Methodology Summary
+﻿# Methodology — Topology-Regularised QUBO Portfolio Optimisation
 
-This module studies topology-regularised QUBO portfolio optimisation.
+## Overview
 
-The public repository includes result tables, figures, and high-level methodology, but excludes implementation notebooks to preserve research IP.
+This module studies whether persistent topological structure can act as a stabilising regulariser inside portfolio-selection QUBOs.
 
-Core idea:
-- Construct rolling market complexes from financial correlation structure.
-- Extract Betti/topology-derived structural features.
-- Insert topology-informed persistence/stability terms into a QUBO portfolio-selection objective.
-- Compare against base QUBO and correlation-regularised variants.
+The framework is motivated by the NISQ-TDA paradigm introduced in *Topological Data Analysis on Noisy Quantum Computers*, where Betti-number estimation is reformulated through spectral filtering over simplicial Laplacians rather than direct combinatorial diagonalisation.
 
-Main results:
-- Equity turnover reduction vs base QUBO: ~19.8%
-- Equity turnover reduction vs correlation QUBO: ~11.9%
-- Return retention vs base QUBO: ~82.7%
-- ETF turnover reduction vs base QUBO: ~37.7%
-- ETF turnover reduction vs correlation QUBO: ~22.9%
+The objective of this module is therefore twofold:
 
-Key interpretation:
-Static topology alone was insufficient; topology became useful when coupled to allocation persistence.
+1. determine whether topology-derived structure is financially useful inside optimisation,
+2. determine whether the resulting topology pipeline naturally motivates a scalable NISQ-TDA backend.
+
+The repository exposes:
+- result tables,
+- validation outputs,
+- figures,
+- ablations,
+- and high-level methodology,
+
+while withholding implementation-level optimisation and estimator details.
+
+---
+
+# Market Representation
+
+The portfolio system operates on rolling market geometry rather than static covariance snapshots.
+
+For each rolling window:
+
+- daily adjusted-close prices are converted into log returns,
+- Ledoit–Wolf covariance shrinkage is applied,
+- rolling correlation matrices are constructed,
+- and the market is represented as a time-indexed dependency graph.
+
+For each pair of assets:
+
+:contentReference[oaicite:0]{index=0}
+
+where:
+- \(\rho_{ij}(t)\) is the rolling correlation,
+- and \(\varepsilon\) is the filtration threshold.
+
+This graph induces a clique/Vietoris–Rips-style simplicial complex:
+
+- nodes → assets,
+- edges → correlated asset pairs,
+- triangles → fully connected triples,
+- tetrahedra → higher-order dependency structure.
+
+The market is therefore treated as a deforming geometric object rather than a static correlation matrix.
+
+---
+
+# Topological Features
+
+For each rolling complex, persistent structural quantities are extracted:
+
+- \(\beta_0\) → connected components / fragmentation,
+- \(\beta_1\) → cyclic dependency structure,
+- \(\chi_k\) → normalised Betti signal,
+- \(D_{top}\) → topology deformation across windows.
+
+The topology signal is interpreted structurally:
+
+- \(\beta_0\) controls fragmentation and persistence,
+- \(\beta_1\) captures cyclic dependency geometry,
+- temporal topology variation measures regime deformation.
+
+This allows market instability to be represented geometrically rather than purely statistically.
+
+---
+
+# Portfolio Optimisation Formulation
+
+The baseline binary portfolio-selection QUBO is:
+
+:contentReference[oaicite:1]{index=1}
+
+with binary portfolio variables:
+
+:contentReference[oaicite:2]{index=2}
+
+where:
+- \(x_i = 1\) indicates asset inclusion,
+- \(\Sigma\) is the shrunk covariance matrix,
+- \(\mu\) is the rolling expected-return vector,
+- and \(K\) is the target portfolio size.
+
+The system compares:
+
+1. base QUBO,
+2. correlation-regularised QUBO,
+3. topology-regularised QUBO.
+
+The correlation baseline uses:
+
+:contentReference[oaicite:3]{index=3}
+
+This isolates whether topology contributes information beyond pairwise correlation suppression.
+
+---
+
+# Why the Initial Topology Model Failed
+
+The first topology formulation used a static structural penalty:
+
+:contentReference[oaicite:4]{index=4}
+
+This initially failed to materially improve turnover stability.
+
+The reason was structural:
+
+static topology similarity does not guarantee allocation persistence across rebalances.
+
+A portfolio may preserve similar topological signatures while replacing many of its constituents.
+
+The topology term therefore needed to be coupled directly to allocation trajectory stability.
+
+---
+
+# Persistence-Regularised Topology QUBO
+
+The successful system introduced explicit persistence regularisation:
+
+:contentReference[oaicite:5]{index=5}
+
+with overlap defined using Jaccard similarity:
+
+:contentReference[oaicite:6]{index=6}
+
+This transformed the optimisation problem from:
+
+select a good portfolio
+into:
+
+construct a stable trajectory of evolving portfolio subcomplexes
+
+The key tuned region was:
+
+K=10
+ε=0.5
+γ
+top
+	​
+
+=2.0
+γ
+persist
+	​
+
+=10.0
+
+The persistence term produced the dominant stability improvement.
+
+Main Results
+Equity Universe
+
+The realised rolling backtest produced:
+
+Model	Annual Return	Annual Volatility	Sharpe	Max Drawdown	Turnover
+Base QUBO	21.6%	19.7%	1.09	-35.9%	79.4%
+Correlation QUBO	19.3%	18.7%	1.04	-35.1%	72.2%
+Topology QUBO	17.9%	19.8%	0.93	-33.7%	63.6%
+
+Derived results:
+
+turnover reduction vs base QUBO: ~19.8%
+turnover reduction vs correlation QUBO: ~11.9%
+return retention vs base QUBO: ~82.7%
+
+The topology-QUBO produced:
+
+the lowest realised turnover,
+the strongest drawdown profile,
+and the best return-per-turnover tradeoff.
+ETF Robustness Study
+
+The robustness experiment used cross-asset ETFs spanning:
+
+equities,
+treasuries,
+commodities,
+real estate,
+and macro-factor exposures.
+
+The realised turnover results were:
+
+Model	Turnover
+Base QUBO	0.503
+Correlation QUBO	0.406
+Topology QUBO	0.313
+
+Derived results:
+
+turnover reduction vs base QUBO: ~37.7%
+turnover reduction vs correlation QUBO: ~22.9%
+
+This demonstrates that the stabilising effect is not equity-specific.
+
+The topology signal appears linked to structural geometry of the market complex itself.
+
+Ablation Results
+
+The topology penalty was decomposed into:
+
+β
+0
+	​
+
+-only,
+β
+1
+	​
+
+-only,
+and combined (β
+0
+	​
+
+,β
+1
+	​
+
+) regularisation.
+
+The results showed:
+
+β
+0
+	​
+
+ stabilises fragmentation and persistence,
+β
+1
+	​
+
+ preserves cyclic dependency structure,
+combined topology produces the strongest balance between stability and retained performance.
+
+The topology term is therefore interpretable rather than black-box.
+
+NISQ-TDA Compatibility Layer
+
+The module also implements a classical proxy of the NISQ-TDA estimator path:
+
+simplicial complex
+→ boundary operators
+→ Hodge Laplacian Δ_k
+→ scaled Laplacian
+→ Chebyshev spectral filtering
+→ stochastic trace estimation
+→ approximate χ_k recovery
+
+This mirrors the estimator logic of the NISQ-TDA framework:
+Betti quantities are treated as kernel dimensions of combinatorial Laplacians rather than explicit simplex enumeration outputs.
+
+The proxy tracks:
+
+spectral gap δ,
+Chebyshev degree M,
+estimator burden,
+approximation error,
+and rolling topology stability.
+
+This establishes the bridge to Module 02.
+
+The topology-QUBO becomes computationally interesting precisely when higher-order simplicial structure approaches classical scaling fragility.
+
+Higher-Order Topology and Scaling Boundary
+
+The project then explored whether the framework could extend beyond (β
+0
+	​
+
+,β
+1
+	​
+
+) into β
+2
+	​
+
+-level topology.
+
+The key result was:
+
+nontrivial β
+2
+	​
+
+ signals emerged only near regions of combinatorial simplex explosion.
+
+Representative scaling:
+
+Portfolio Size	Avg Tetrahedra
+K=10	~47
+K=20	~1179
+K=25	~3078
+K=30	~6877
+
+The important observation was:
+
+β₂-plausible regions overlapped directly with classically fragile regions.
+
+This creates the motivation for the NISQ-TDA extension path explored in Module 02.
+
+The project therefore separates:
+
+financial optimisation logic,
+from:
+topology estimation backend.
+
+The optimisation layer remains stable, while the topology estimator can evolve from:
+
+exact classical computation,
+to Chebyshev/Hutchinson approximation,
+to future NISQ-TDA implementations.
