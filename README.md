@@ -159,7 +159,7 @@ Persistent topology collapse is studied as a structural indicator of:
 
 A topology-aware difficulty functional is constructed to control estimator escalation:
 
-$$\mathrm{difficulty} = 0.5 \times \mathrm{topology\_collapse\_rank} + 0.5 \times \mathrm{uncertainty\_rank}$$
+$$\mathrm{difficulty} = 0.5\,r_{\mathrm{topology}} + 0.5\,r_{\mathrm{uncertainty}} $$
 allowing adaptive allocation between classical Monte Carlo, refined Monte Carlo, and QAE-like estimation workflows.
 
 The module integrates:
