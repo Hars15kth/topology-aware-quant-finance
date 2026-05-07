@@ -166,43 +166,43 @@ Equity Universe
 
 The realised rolling backtest produced:
 
-Model	Annual Return	Annual Volatility	Sharpe	Max Drawdown	Turnover
-Base QUBO	21.6%	19.7%	1.09	-35.9%	79.4%
-Correlation QUBO	19.3%	18.7%	1.04	-35.1%	72.2%
-Topology QUBO	17.9%	19.8%	0.93	-33.7%	63.6%
+| Model | Annual Return | Annual Volatility | Sharpe | Max Drawdown | Turnover |
+|---|---:|---:|---:|---:|---:|
+| Base QUBO | 21.6% | 19.7% | 1.09 | -35.9% | 79.4% |
+| Correlation QUBO | 19.3% | 18.7% | 1.04 | -35.1% | 72.2% |
+| Topology QUBO | 17.9% | 19.8% | 0.93 | -33.7% | 63.6% |
 
-Derived results:
+### Derived Results
 
-turnover reduction vs base QUBO: ~19.8%
-turnover reduction vs correlation QUBO: ~11.9%
-return retention vs base QUBO: ~82.7%
+- turnover reduction vs base QUBO: ~19.8%
+- turnover reduction vs correlation QUBO: ~11.9%
+- return retention vs base QUBO: ~82.7%
 
 The topology-QUBO produced:
 
-the lowest realised turnover,
-the strongest drawdown profile,
-and the best return-per-turnover tradeoff.
-ETF Robustness Study
+- the lowest realised turnover,
+- the strongest drawdown profile,
+- and the best return-per-turnover tradeoff.
+
+---
+
+# ETF Robustness Study
 
 The robustness experiment used cross-asset ETFs spanning:
 
-equities,
-treasuries,
-commodities,
-real estate,
-and macro-factor exposures.
+- equities,
+- treasuries,
+- commodities,
+- real estate,
+- and macro-factor exposures.
 
 The realised turnover results were:
 
-Model	Turnover
-Base QUBO	0.503
-Correlation QUBO	0.406
-Topology QUBO	0.313
-
-Derived results:
-
-turnover reduction vs base QUBO: ~37.7%
-turnover reduction vs correlation QUBO: ~22.9%
+| Model | Turnover |
+|---|---:|
+| Base QUBO | 0.503 |
+| Correlation QUBO | 0.406 |
+| Topology QUBO | 0.313 |
 
 This demonstrates that the stabilising effect is not equity-specific.
 
