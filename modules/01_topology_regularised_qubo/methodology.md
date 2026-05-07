@@ -161,7 +161,7 @@ persist
 
 The persistence term produced the dominant stability improvement.
 
-Main Results
+Main Results in 
 Equity Universe
 
 The realised rolling backtest produced:
