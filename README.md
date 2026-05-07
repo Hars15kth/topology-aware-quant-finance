@@ -40,6 +40,11 @@ The progression is intentional:
 
 The first module studies whether persistent topology can be inserted directly into portfolio-selection objectives through topology-regularised QUBOs.
 
+Experiments were conducted on rolling financial correlation structures derived from:
+
+-large-cap US equity universes
+-cross-asset ETF systems spanning equities, treasuries, commodities, FX, and real-estate exposures.
+
 Financial markets are treated as rolling simplicial complexes constructed from correlation structure:
 
 ```text
@@ -91,6 +96,12 @@ begins to fail
 
 The second module studies the computational bottleneck underlying practical NISQ-TDA workflows.
 
+The experiments operate on portfolio-induced simplicial complexes generated from rolling financial correlation geometries, including:
+
+-dense equity dependency structures,
+-ETF macro-factor complexes,
+-and higher-order clique-complex expansions approaching combinatorial scaling limits
+
 Within the NISQ-TDA framework (arXiv:2209.09371v4), topology estimation depends on spectral filtering over simplicial Laplacians:
 
 $$ \beta_k=\dim\ker(\Delta_k) $$
@@ -137,6 +148,13 @@ This module therefore transforms topology extraction itself into an optimisation
 # Module 03 — Topology-Aware Trading, Pricing, and QAE Allocation
 
 The final module extends persistent topology from portfolio optimisation into stochastic-process geometry, dynamic trading systems, pricing confidence estimation, and topology-guided compute allocation.
+
+The system operates on market-calibrated stochastic ensembles using:
+
+-SPY/QQQ/IWM-derived calibration statistics,
+-GBM and Heston stochastic-volatility processes,
+-Monte Carlo path ensembles,
+-delay-coordinate geometric embeddings of simulated path trajectories.
 
 The system constructs topology-aware stochastic ensembles using calibrated GBM and Heston dynamics:
 
