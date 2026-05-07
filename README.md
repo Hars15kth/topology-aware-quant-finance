@@ -60,29 +60,13 @@ The optimisation framework combines:
 
 The optimisation objective follows the form:
 
-$$
-H(x)
-=
-H_{\text{base}}(x)
-+
-\gamma_{\text{top}} H_{\text{top}}(x)
-+
-\gamma_{\text{persist}}
-\left(
-1-\mathrm{overlap}(x_t,x_{t-1})
-\right)
-$$
+$$ H(x)=H_{\text{base}}(x)+\gamma_{\text{top}}H_{\text{top}}(x)+\gamma_{\text{persist}}\left(1-\mathrm{overlap}(x_t,x_{t-1})\right) $$
 
 where persistent topology acts as a structural regulariser over rolling portfolio trajectories.
 
-The module is motivated by investigation of the relevance of topological invariants in finance-grounded simplicial data and the NISQ-TDA paradigm introduced in:
-
-
-**Topological Data Analysis on Noisy Quantum Computers**  
-(arXiv:2209.09371v4)
+The module is motivated by investigation of the relevance of topological invariants in finance-grounded simplicial data and the NISQ-TDA paradigm introduced in:  **Topological Data Analysis on Noisy Quantum Computers**  (arXiv:2209.09371v4)
 
 where Betti-number estimation is reformulated through spectral filtering on simplicial Laplacians rather than direct diagonalisation.
-
 The central finding is that topology becomes financially useful when coupled to allocation persistence.
 
 ## Main Outcomes
@@ -109,19 +93,11 @@ The second module studies the computational bottleneck underlying practical NISQ
 
 Within the NISQ-TDA framework (arXiv:2209.09371v4), topology estimation depends on spectral filtering over simplicial Laplacians:
 
-$$
-\beta_k
-=
-\dim \ker(\Delta_k)
-$$
+$$ \beta_k=\dim\ker(\Delta_k) $$
 
 The spectral difficulty is governed approximately by:
 
-$$
-M
-\propto
-\frac{1}{\sqrt{\delta_k}}
-$$
+$$ M\propto\frac{1}{\sqrt{\delta_k}} $$
 
 where:
 
@@ -183,14 +159,7 @@ Persistent topology collapse is studied as a structural indicator of:
 
 A topology-aware difficulty functional is constructed to control estimator escalation:
 
-$$
-\mathrm{difficulty}
-=
-0.5 \times \mathrm{topology\_collapse\_rank}
-+
-0.5 \times \mathrm{uncertainty\_rank}
-$$
-
+$$\mathrm{difficulty} = 0.5 \times \mathrm{topology\_collapse\_rank} + 0.5 \times \mathrm{uncertainty\_rank}$$
 allowing adaptive allocation between classical Monte Carlo, refined Monte Carlo, and QAE-like estimation workflows.
 
 The module integrates:
