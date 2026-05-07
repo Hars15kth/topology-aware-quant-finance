@@ -112,9 +112,9 @@ $$ M\propto\frac{1}{\sqrt{\delta_k}} $$
 
 where:
 
-- \(\Delta_k\) is the \(k\)-dimensional Hodge Laplacian,
-- \(\delta_k\) is the simplicial spectral gap,
-- and \(M\) is the Chebyshev filtering burden proxy.
+- $\Delta_k$ is the $k$-dimensional Hodge Laplacian,
+- $\delta_k$ is the simplicial spectral gap,
+- and $M$ is the Chebyshev filtering burden proxy.
 
 The core bottleneck becomes:
 
