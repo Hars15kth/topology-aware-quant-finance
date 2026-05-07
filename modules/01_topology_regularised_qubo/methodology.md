@@ -65,9 +65,9 @@ For each rolling complex, persistent structural quantities are extracted:
 
 The topology signal is interpreted structurally:
 
-- \(\beta_0\) controls fragmentation and persistence,
-- \(\beta_1\) captures cyclic dependency geometry,
-- temporal topology variation measures regime deformation.
+- $\beta_0$ controls fragmentation and persistence,
+- $\beta_1$ captures cyclic dependency geometry,
+- and temporal topology variation measures regime deformation.
 
 This allows market instability to be represented geometrically rather than purely statistically.
 
