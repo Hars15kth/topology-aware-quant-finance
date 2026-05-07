@@ -263,11 +263,12 @@ nontrivial β2 signals emerged only near regions of combinatorial simplex explos
 
 Representative scaling:
 
-Portfolio Size	Avg Tetrahedra
-K=10	~47
-K=20	~1179
-K=25	~3078
-K=30	~6877
+| Portfolio Size | Avg Tetrahedra |
+|---|---:|
+| K = 10 | ~47 |
+| K = 20 | ~1179 |
+| K = 25 | ~3078 |
+| K = 30 | ~6877 |
 
 The important observation was:
 
