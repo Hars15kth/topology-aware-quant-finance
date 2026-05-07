@@ -130,13 +130,7 @@ The module explored curvature-based graph reweighting as a preconditioning mecha
 
 The core intervention used curvature-aware edge reweighting:
 
-$$
-w_{ij}^{new}
-=
-w_{ij}
-+
-\lambda\,\sigma\!\left(-\mathrm{Ric}(e_{ij})\right)
-$$
+$$w_{ij}^{new}=w_{ij}+\lambda\,\sigma\!\left(-\mathrm{Ric}(e_{ij})\right)$$
 
 where:
 
