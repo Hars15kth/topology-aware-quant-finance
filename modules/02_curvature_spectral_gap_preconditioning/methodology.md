@@ -132,7 +132,9 @@ The core intervention used curvature-aware edge reweighting:
 
 $$
 w_{ij}^{new}
+$$
 =
+$$
 w_{ij}
 +
 \lambda\,\sigma\!\left(-\mathrm{Ric}(e_{ij})\right)
