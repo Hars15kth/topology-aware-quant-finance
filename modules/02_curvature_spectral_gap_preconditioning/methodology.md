@@ -128,6 +128,32 @@ without destroying the topology being estimated?
 
 The module explored curvature-based graph reweighting as a preconditioning mechanism.
 
+The core intervention used curvature-aware edge reweighting:
+
+$$
+w_{ij}^{new}
+=
+w_{ij}
++
+\lambda\,\sigma\!\left(-\mathrm{Ric}(e_{ij})\right)
+$$
+
+where:
+
+- $w_{ij}$ is the original edge weight,
+- $\mathrm{Ric}(e_{ij})$ is the edge curvature,
+- $\sigma(\cdot)$ is a positive activation function,
+- and $\lambda$ controls intervention strength.
+
+Intuitively:
+
+```text
+negatively curved bottleneck edges
+receive targeted reinforcement,
+increasing spectral separation
+while preserving global topology.
+```
+
 ---
 
 # Naive Curvature Intervention
