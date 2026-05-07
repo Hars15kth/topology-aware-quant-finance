@@ -80,11 +80,11 @@ The baseline binary portfolio-selection QUBO is:
 $$
 H_{base}(x)
 =
-\lambda_r x^T\Sigma x
+\lambda_r x^T \Sigma x
 -
 \lambda_\mu \mu^T x
 +
-\lambda_b\left(\sum_i x_i-K\right)^2
+\lambda_b\left(\sum_i x_i - K\right)^2
 $$
 
 with binary portfolio variables:
@@ -94,10 +94,11 @@ x_i \in \{0,1\}
 $$
 
 where:
-- \(x_i = 1\) indicates asset inclusion,
-- \(\Sigma\) is the shrunk covariance matrix,
-- \(\mu\) is the rolling expected-return vector,
-- and \(K\) is the target portfolio size.
+
+- $x_i = 1$ indicates asset inclusion,
+- $\Sigma$ is the shrunk covariance matrix,
+- $\mu$ is the rolling expected-return vector,
+- and $K$ is the target portfolio size.
 
 The system compares:
 
@@ -112,7 +113,7 @@ H_{corr}
 =
 H_{base}
 +
-\lambda_c\sum_{i<j}\rho_{ij}x_ix_j
+\lambda_c \sum_{i<j} \rho_{ij} x_i x_j
 $$
 
 This isolates whether topology contributes information beyond pairwise correlation suppression.
