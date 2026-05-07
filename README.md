@@ -58,7 +58,7 @@ The optimisation framework combines:
 - persistence-aware portfolio trajectories,
 - and rolling backtest validation.
 
-The module is motivated by the NISQ-TDA paradigm introduced in:
+The module is motivated by investigation of the relevance of topological invariants in finance grounded simplicial data and the NISQ-TDA paradigm introduced in:
 
 ```text
 Topological Data Analysis on Noisy Quantum Computers
@@ -91,7 +91,7 @@ begins to fail
 
 The second module studies the computational bottleneck underlying practical NISQ-TDA workflows.
 
-Within the NISQ-TDA framework, topology estimation depends on spectral filtering over simplicial Laplacians:
+Within the NISQ-TDA framework((arXiv:2209.09371v4) , topology estimation depends on spectral filtering over simplicial Laplacians:
 
 $$
 \beta_k=\dim\ker(\Delta_k)
