@@ -271,7 +271,7 @@ The system adaptively selected between:
 
 The formal difficulty score was defined through topology collapse and pricing uncertainty:
 
-$$difficulty=0.5\times topology\_collapse\_rank+0.5\times uncertainty\_rank$$
+$$difficulty=0.5\times topology\_collapse\ rank+0.5\times uncertainty\ rank$$
 This transformed topology into a computational allocation signal.
 
 ---
