@@ -30,9 +30,9 @@ rolling market geometry
 
 The progression is intentional:
 
-- Module 01 establishes that topology is financially actionable.
-- Module 02 studies the computational bottleneck created by topology extraction itself.
-- Module 03 extends topology into dynamic trading, pricing, and estimator allocation systems.
+- **Module 01** establishes that topology is financially actionable.
+- **Module 02** studies the computational bottleneck created by topology extraction itself.
+- **Module 03** extends topology into dynamic trading, pricing, and estimator allocation systems.
 
 ---
 
@@ -58,23 +58,36 @@ The optimisation framework combines:
 - persistence-aware portfolio trajectories,
 - and rolling backtest validation.
 
-The module is motivated by investigation of the relevance of topological invariants in finance grounded simplicial data and the NISQ-TDA paradigm introduced in:
+The optimisation objective follows the form:
 
-```text
-Topological Data Analysis on Noisy Quantum Computers
+$$
+H(x)
+=
+H_{\text{base}}(x)
++
+\gamma_{\text{top}} H_{\text{top}}(x)
++
+\gamma_{\text{persist}}
+\left(1-\mathrm{overlap}(x_t,x_{t-1})\right)
+$$
+
+where persistent topology acts as a structural regulariser over rolling portfolio trajectories.
+
+The module is motivated by investigation of the relevance of topological invariants in finance-grounded simplicial data and the NISQ-TDA paradigm introduced in:
+
+**Topological Data Analysis on Noisy Quantum Computers**  
 (arXiv:2209.09371v4)
-```
 
 where Betti-number estimation is reformulated through spectral filtering on simplicial Laplacians rather than direct diagonalisation.
 
 The central finding is that topology becomes financially useful when coupled to allocation persistence.
 
-### Main Outcomes
+## Main Outcomes
 
-- ~20–38% turnover reduction relative to baseline QUBOs
-- improved drawdown behaviour
-- stable performance across equities and ETFs
-- higher-order topology emergence near the classical combinatorial frontier
+- ~20–38% turnover reduction relative to baseline QUBOs,
+- improved drawdown behaviour,
+- stable performance across equities and ETFs,
+- and higher-order topology emergence near the classical combinatorial frontier.
 
 The module therefore establishes the practical motivation for topology-aware quantum extensions:
 
@@ -91,17 +104,25 @@ begins to fail
 
 The second module studies the computational bottleneck underlying practical NISQ-TDA workflows.
 
-Within the NISQ-TDA framework((arXiv:2209.09371v4) , topology estimation depends on spectral filtering over simplicial Laplacians:
+Within the NISQ-TDA framework (arXiv:2209.09371v4), topology estimation depends on spectral filtering over simplicial Laplacians:
 
 $$
-\beta_k=\dim\ker(\Delta_k)
+\beta_k = \dim \ker(\Delta_k)
 $$
 
-where small spectral gaps increase Chebyshev estimator burden and spectral-filter complexity.
+The spectral difficulty is governed approximately by:
 
-This module investigates whether targeted curvature-based graph reweighting can improve spectral conditioning while preserving topological invariants in financial complexes.
+$$
+M \propto \frac{1}{\sqrt{\delta_k}}
+$$
 
-The core problem identified is:
+where:
+
+- \(\Delta_k\) is the \(k\)-dimensional Hodge Laplacian,
+- \(\delta_k\) is the simplicial spectral gap,
+- and \(M\) is the Chebyshev filtering burden proxy.
+
+The core bottleneck becomes:
 
 ```text
 small spectral gap
@@ -110,14 +131,16 @@ small spectral gap
 → reduced NISQ feasibility
 ```
 
-### Main Outcomes
+This module investigates whether targeted curvature-based graph reweighting can improve spectral conditioning while preserving topological invariants in financial complexes.
+
+## Main Outcomes
 
 - low-gap financial regimes naturally emerge in portfolio-induced complexes,
 - estimator burden increases by ~50% in low-gap regimes,
 - targeted Forman-style interventions improve spectral gaps by ~20–30%,
 - Chebyshev burden proxies reduce by ~11%,
 - topology preservation remains effectively intact,
-- spectrally targeted curvature interventions outperform heavier geometric alternatives.
+- and spectrally targeted curvature interventions outperform heavier geometric alternatives.
 
 The key insight is that:
 
@@ -151,6 +174,18 @@ Persistent topology collapse is studied as a structural indicator of:
 - estimator difficulty,
 - and computational escalation requirements.
 
+A topology-aware difficulty functional is constructed to control estimator escalation:
+
+$$
+\mathrm{difficulty}
+=
+0.5 \times \mathrm{topology\_collapse\_rank}
++
+0.5 \times \mathrm{uncertainty\_rank}
+$$
+
+allowing adaptive allocation between classical Monte Carlo, refined Monte Carlo, and QAE-like estimation workflows.
+
 The module integrates:
 
 - topology-aware exposure control,
@@ -159,7 +194,7 @@ The module integrates:
 - unified trading/pricing decision systems,
 - and topology-guided QAE-like allocation.
 
-### Main Outcomes
+## Main Outcomes
 
 - topology-driven exposure control materially reduced realised risk,
 - topology strongly tracked pricing uncertainty,
@@ -170,10 +205,8 @@ The module integrates:
 
 The central computational principle becomes:
 
-```text
-computation should adapt to structure
-rather than being applied uniformly
-```
+> computation should adapt to structure  
+> rather than being applied uniformly
 
 ---
 
@@ -181,23 +214,23 @@ rather than being applied uniformly
 
 Together, the three modules establish a unified progression:
 
-## Layer 1 — Financial Structure
+### Layer 1 — Financial Structure
 
 Topology improves portfolio stability and allocation persistence.
 
-## Layer 2 — Computational Limitation
+### Layer 2 — Computational Limitation
 
 Higher-order topology becomes classically fragile in dense financial complexes.
 
-## Layer 3 — Spectral Bottleneck
+### Layer 3 — Spectral Bottleneck
 
 Low simplicial spectral gaps increase NISQ-TDA estimator burden.
 
-## Layer 4 — Algorithmic Solution
+### Layer 4 — Algorithmic Solution
 
 Targeted curvature preconditioning improves topology-estimation feasibility.
 
-## Layer 5 — Operational Extension
+### Layer 5 — Operational Extension
 
 Topology becomes a live control signal for:
 
@@ -243,5 +276,5 @@ Implementation notebooks and core internal orchestration logic are intentionally
 
 This repository explores a broader question:
 
-> Can topology become an operational layer inside financial computation itself —  
+> Can topology become an operational layer inside financial computation itself —
 > not merely for analysis, but for optimisation, estimator control, spectral conditioning, and quantum-compatible decision systems?
