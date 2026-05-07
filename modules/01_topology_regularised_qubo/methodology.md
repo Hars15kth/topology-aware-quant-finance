@@ -77,21 +77,11 @@ This allows market instability to be represented geometrically rather than purel
 
 The baseline binary portfolio-selection QUBO is:
 
-$$
-H_{base}(x)
-=
-\lambda_r x^T \Sigma x
--
-\lambda_\mu \mu^T x
-+
-\lambda_b\left(\sum_i x_i - K\right)^2
-$$
+$$H_{base}(x)=\lambda_r x^T \Sigma x-\lambda_\mu \mu^T x+\lambda_b\left(\sum_i x_i-K\right)^2$$
 
 with binary portfolio variables:
 
-$$
-x_i \in \{0,1\}
-$$
+$$x_i \in \{0,1\}$$
 
 where:
 
@@ -108,13 +98,7 @@ The system compares:
 
 The correlation baseline uses:
 
-$$
-H_{corr}
-=
-H_{base}
-+
-\lambda_c \sum_{i<j} \rho_{ij} x_i x_j
-$$
+$$H_{corr}=H_{base}+\lambda_c\sum_{i<j}\rho_{ij}x_ix_j$$
 
 This isolates whether topology contributes information beyond pairwise correlation suppression.
 
