@@ -40,15 +40,15 @@ A_{ij}(t)=\mathbf{1}\{\rho_{ij}(t)\geq \varepsilon\}
 $$
 
 where:
-- \(\rho_{ij}(t)\) is the rolling correlation,
-- and \(\varepsilon\) is the filtration threshold.
+- $\rho_{ij}(t)$ is the rolling correlation,
+- and $\varepsilon$ is the filtration threshold.
 
 This graph induces a clique/Vietoris–Rips-style simplicial complex:
 
-- nodes → assets,
-- edges → correlated asset pairs,
-- triangles → fully connected triples,
-- tetrahedra → higher-order dependency structure.
+- nodes $\rightarrow$ assets,
+- edges $\rightarrow$ correlated asset pairs,
+- triangles $\rightarrow$ fully connected triples,
+- tetrahedra $\rightarrow$ higher-order dependency structure.
 
 The market is therefore treated as a deforming geometric object rather than a static correlation matrix.
 
@@ -58,10 +58,10 @@ The market is therefore treated as a deforming geometric object rather than a st
 
 For each rolling complex, persistent structural quantities are extracted:
 
-- \(\beta_0\) → connected components / fragmentation,
-- \(\beta_1\) → cyclic dependency structure,
-- \(\chi_k\) → normalised Betti signal,
-- \(D_{top}\) → topology deformation across windows.
+- $\beta_0$ $\rightarrow$ connected components / fragmentation,
+- $\beta_1$ $\rightarrow$ cyclic dependency structure,
+- $\chi_k$ $\rightarrow$ normalised Betti signal,
+- $D_{top}$ $\rightarrow$ topology deformation across windows.
 
 The topology signal is interpreted structurally:
 
