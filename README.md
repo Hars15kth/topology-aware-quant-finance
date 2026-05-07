@@ -77,6 +77,7 @@ where persistent topology acts as a structural regulariser over rolling portfoli
 
 The module is motivated by investigation of the relevance of topological invariants in finance-grounded simplicial data and the NISQ-TDA paradigm introduced in:
 
+
 **Topological Data Analysis on Noisy Quantum Computers**  
 (arXiv:2209.09371v4)
 
