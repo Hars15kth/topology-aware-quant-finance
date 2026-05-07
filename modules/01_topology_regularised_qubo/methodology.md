@@ -98,7 +98,7 @@ The system compares:
 
 The correlation baseline uses:
 
-$$H_{corr}=H_{base}+\lambda_c\sum_{i<j}\rho_{ij}x_ix_j$$
+$$H_{corr}=H_{base}+\lambda_c\sum_{i,j;\,i\neq j}\rho_{ij}x_i x_j$$
 
 This isolates whether topology contributes information beyond pairwise correlation suppression.
 
