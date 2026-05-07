@@ -108,13 +108,17 @@ This isolates whether topology contributes information beyond pairwise correlati
 
 The first topology formulation used a static structural penalty:
 
-:contentReference[oaicite:4]{index=4}
+$$H_{top}=|\chi_0(x)-\chi_0^{target}|+|\chi_1(x)-\chi_1^{target}|$$
 
 This initially failed to materially improve turnover stability.
 
 The reason was structural:
 
-static topology similarity does not guarantee allocation persistence across rebalances.
+```text
+static topology similarity
+≠
+allocation persistence across rebalances
+```
 
 A portfolio may preserve similar topological signatures while replacing many of its constituents.
 
@@ -126,15 +130,16 @@ The topology term therefore needed to be coupled directly to allocation trajecto
 
 The successful system introduced explicit persistence regularisation:
 
-:contentReference[oaicite:5]{index=5}
+$$H_{total}=H_{base}+\gamma_{top}H_{top}+\gamma_{persist}(1-overlap(x_t,x_{t-1}))$$
 
 with overlap defined using Jaccard similarity:
 
-:contentReference[oaicite:6]{index=6}
+$$overlap(A,B)=\frac{|A\cap B|}{|A\cup B|}$$
 
 This transformed the optimisation problem from:
 
 select a good portfolio
+
 into:
 
 construct a stable trajectory of evolving portfolio subcomplexes
