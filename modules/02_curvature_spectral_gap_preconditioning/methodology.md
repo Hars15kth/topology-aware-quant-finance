@@ -193,7 +193,7 @@ Key property:
 ```text
 minimal intervention
 →
-maximum spectral improvement
+substantial spectral improvement
 ```
 
 ---
