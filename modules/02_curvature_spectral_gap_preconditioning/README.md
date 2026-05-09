@@ -53,7 +53,7 @@ This establishes that realistic financial topology naturally produces computatio
 
 The targeted curvature intervention selectively reweights bottleneck edges using curvature-aware spectral conditioning:
 
-$$w_{ij}^{new}=w_{ij}+\lambda\,\sigma\left(-\mathrm{Ric}(e_{ij})\right)$$
+$$w_{ij}^{new}=w_{ij}+\lambda\.\sigma\left(-\mathrm{Ric}(e_{ij})\right)$$
 
 where low-curvature bottleneck edges receive adaptive reweighting designed to enlarge the Laplacian spectral gap while preserving topology.
 
