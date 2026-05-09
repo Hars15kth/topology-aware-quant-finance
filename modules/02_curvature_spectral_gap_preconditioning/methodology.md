@@ -79,7 +79,7 @@ since estimator burden scales inversely with spectral separation.
 Small spectral gaps require larger Chebyshev degree:
 
 $$
-M\propto\frac{1}{\sqrt{delta_k}}
+M\propto\frac{1}{\sqrt{\delta_k}}
 $$
 
 which increases estimator complexity.
