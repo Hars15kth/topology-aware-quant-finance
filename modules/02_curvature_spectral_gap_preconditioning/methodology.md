@@ -231,9 +231,8 @@ This module establishes four connected layers:
 The key conclusion is therefore:
 
 ```text
-Curvature-gap preconditioning is not an abstract geometric modification.
-
-It is a finance-relevant algorithmic layer that improves
+In addition to being an abstract geometric modification, Curvature-preconditioning for spectral gap enhancement 
+is a finance-relevant algorithmic layer that improves
 the feasibility of NISQ-TDA-style topology extraction
 precisely in the regimes where the estimator becomes most strained.
 ```
