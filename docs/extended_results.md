@@ -1,6 +1,6 @@
 ﻿# Extended Results
 
-This repository develops a connected topology-aware quantitative finance pipeline spanning three modules  to collectively establish that persistent topology is not merely descriptive structure in financial systems — it can act as an operational signal for optimisation, spectral conditioning, pricing confidence, and estimator control.
+This repository develops a connected topology-aware quantitative finance pipeline spanning three modules  to collectively establish that persistent topology is not merely descriptive structure in financial systems - it can act as an operational signal for optimisation, spectral conditioning, pricing confidence, and estimator control.
 
 ---
 
