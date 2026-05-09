@@ -10,7 +10,7 @@ A research framework for topology-aware quantitative finance integrating:
 The repository develops a single connected thesis:
 
 > Persistent topology is not merely descriptive structure in financial data.  
-> When coupled to optimisation, spectral conditioning, and estimator selection, topology becomes an operational control signal for portfolio stability, regime adaptation, pricing confidence, and quantum-compatible financial computation.
+> When coupled to optimisation, NISQ-TDA escalation, and estimator selection, topology becomes an operational control signal for portfolio stability, regime adaptation, pricing confidence, and quantum-compatible financial computation.
 
 ---
 
@@ -28,7 +28,7 @@ rolling market geometry
 → topology-guided compute allocation
 ```
 
-The progression is intentional:
+The progression :
 
 - **Module 01** establishes that topology is financially actionable.
 - **Module 02** studies the computational bottleneck created by topology extraction itself.
