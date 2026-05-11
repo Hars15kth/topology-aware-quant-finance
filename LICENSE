@@ -1,9 +1,26 @@
-﻿MIT License
+﻿Copyright (c) 2026 
 
-Copyright (c) 2026
+All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files, to deal in the Software
-without restriction, subject to the conditions in the full MIT License.
+This repository and all associated materials are provided exclusively for
+research, evaluation, and non-commercial review purposes.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+No part of this repository may be:
+- copied,
+- modified,
+- redistributed,
+- sublicensed,
+- commercialised,
+- or incorporated into proprietary systems
+
+without explicit prior written permission from the author.
+
+The repository intentionally omits core implementation infrastructure,
+internal orchestration logic, and additional research components in order
+to preserve intellectual property.
+
+Viewing and referencing the repository for academic or evaluation purposes
+is permitted, provided appropriate attribution is given.
+
+THE SOFTWARE AND RESEARCH MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY
+OF ANY KIND.
